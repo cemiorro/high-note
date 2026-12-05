@@ -1,0 +1,19 @@
+{
+  "name": "shaylas-high-note",
+  "version": "1.0.0",
+  "description": "Shayla's High Note: a karaoke jumping game, solo or race",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "socket.io": "4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "4.8.1"
+  }
+}
