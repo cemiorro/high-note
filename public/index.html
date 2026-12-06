@@ -255,7 +255,7 @@ const SPRITE=[
 "....oWWooWWo....",
 "....oooooooo...."];
 const SPAL={h:'#d9d0bd',F:'#f6f4ef',f:'#d6d2c8',o:'#2b1d33',B:'#7b7f5e',b:'#62664a',H:'#f4efe3',S:'#d89a6e',E:'#2b1d33',R:'#ec8a80',L:'#b9615f',G:'#f0c04e',K:'#1e1b24',P:'#efeee9',W:'#ffffff'};
-const LOOKS=[{id:'classic',name:'Classic',need:0},{id:'shades',name:'Shades',need:300},{id:'cap',name:'Blue cap',need:600},{id:'comfy',name:'Comfy',need:900},{id:'cowboy',name:'Cowboy',need:1250},{id:'gym',name:'Gym fit',need:1500},{id:'mesh',name:'Mesh',need:2000},{id:'date',name:'Date night',need:2500},{id:'ushanka',name:'Fur hat',need:3000},{id:'ushanka2',name:'Black fur',need:3500}];
+const LOOKS=[{id:'classic',name:'Classic',need:0},{id:'shades',name:'Shades',need:200},{id:'cap',name:'Blue cap',need:350},{id:'comfy',name:'Comfy',need:550},{id:'cowboy',name:'Cowboy',need:750},{id:'gym',name:'Gym fit',need:900},{id:'mesh',name:'Mesh',need:1200},{id:'date',name:'Date night',need:1500},{id:'ushanka',name:'Fur hat',need:1800},{id:'ushanka2',name:'Black fur',need:2100}];
 function lookRows(id){const r=SPRITE.slice();
   if(id==='shades')r[7]=".oHSYYYooYYYSHo.";
   if(id==='gym'){r[12]="oHHHoUUUUUUoHHHo";r[13]="oHHoSUUUUUUSoHHo";r[14]=".oHoSSSSSSSSoHo.";r[15]=".oHooSSSSSSooHo.";r[16]="..o.oUUUUUUo.o..";r[17]="....oUUUUUUo....";r[18]="....oSSooSSo....";}
@@ -279,10 +279,10 @@ function makeSprite(look,blink){const c=document.createElement('canvas');c.width
   return c}
 function flipped(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');x.translate(src.width,0);x.scale(-1,1);x.drawImage(src,0,0);return c}
 const unlocked=id=>lsGet('hn.best',0)>=(LOOKS.find(l=>l.id===id)||{need:1e9}).need;
-const HAIRS=[{id:'black',need:0,name:'Black',c:'#231c22',d:'#3b3038',hl:'#463a43'},{id:'cherry',need:500,name:'Dark cherry',c:'#5a1f26',d:'#3f1419',hl:'#7a2c35'},{id:'blonde',need:1400,name:'Blonde',c:'#e3bd62',d:'#c39a3f',hl:'#f2d68e'},{id:'platinum',need:4400,name:'Platinum',c:'#f4efe3',d:'#d9d0bd',hl:'#d9d0bd'}];
+const HAIRS=[{id:'black',need:0,name:'Black',c:'#231c22',d:'#3b3038',hl:'#463a43'},{id:'cherry',need:300,name:'Dark cherry',c:'#5a1f26',d:'#3f1419',hl:'#7a2c35'},{id:'blonde',need:850,name:'Blonde',c:'#e3bd62',d:'#c39a3f',hl:'#f2d68e'},{id:'platinum',need:2600,name:'Platinum',c:'#f4efe3',d:'#d9d0bd',hl:'#d9d0bd'}];
 let HAIR=lsGet('hn.hair','black');{const hh=HAIRS.find(x=>x.id===HAIR);if(!hh||lsGet('hn.best',0)<hh.need)HAIR='black';}let LOOK=lsGet('hn.look','classic');if(!unlocked(LOOK))LOOK='classic';
 let SPR,SPR_BLINK,SPR_L,SPR_L_BLINK;
-const ITEMS=[{id:'none',name:'Nothing',need:0},{id:'mic',name:'Mic',need:200},{id:'dumbbells',name:'Dumbbells',need:750},{id:'kitten',name:'Mini cat',need:1900},{id:'puppy',name:'Mini dog',need:2800},{id:'medal',name:'Medal',need:5000,secret:1}];
+const ITEMS=[{id:'none',name:'Nothing',need:0},{id:'mic',name:'Mic',need:150},{id:'dumbbells',name:'Dumbbells',need:450},{id:'kitten',name:'Mini cat',need:1100},{id:'puppy',name:'Mini dog',need:1700},{id:'medal',name:'Medal',need:3000,secret:1}];
 const itemOk=it=>it.secret?(!!lsGet('hn.secret',false)&&lsGet('hn.best',0)>=it.need):lsGet('hn.best',0)>=it.need;
 let HELD=lsGet('hn.item','none');{const it=ITEMS.find(x=>x.id===HELD);if(!it||!itemOk(it))HELD='none';}
 function drawItem(g,hx,hy,u,face,item){g.save();g.translate(hx,hy);g.scale(face<0?-1:1,1);g.imageSmoothingEnabled=false;
